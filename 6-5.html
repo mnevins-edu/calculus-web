@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.5 Integration by Substitution</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Web edition of a calculus textbook chapter on the integral, one page per section, with typeset math, lecture videos, worked examples and You Try It problems linked to full solutions. Looks like a printed study guide with colored definition, example and warning boxes.">
+<style>
+/* VOICE  calm, student-facing textbook; the PDF's look carried to the screen
+   IDEA   a printed study guide page: colored boxes, wide margins, a running head
+   PICTURE the lecture video at the top of each section; figures from the source
+   COLOUR calcbook.sty palette: blue headings, teal examples, orange You Try It, red Watch Out
+   TYPE   Palatino-style text, Helvetica-style headings, as in the PDF */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1d2327,#e6e9ec);--mute:light-dark(#5F6B73,#9aa6ae);
+ --blue:light-dark(#1F4E79,#8fb8e0);--blueLt:light-dark(#E8F0F8,#1b2a38);
+ --teal:light-dark(#1B7F79,#5cc2bb);--tealLt:light-dark(#E6F4F2,#16302e);
+ --orange:light-dark(#C8611B,#f0a060);--orangeLt:light-dark(#FDF1E7,#33251a);
+ --red:light-dark(#B03A2E,#ef8a80);--redLt:light-dark(#FBECEA,#351d1b);
+ --gray:light-dark(#5F6B73,#a3adb4);--grayLt:light-dark(#F1F3F4,#1f2428);
+ --gold:light-dark(#B8860B,#e0b84a);--axis:light-dark(#333,#bbb);--line:light-dark(#d9dee2,#2c333a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Palatino Linotype","Book Antiqua",Palatino,"TeX Gyre Pagella",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,.nav,.toc,figcaption,summary,.solink,.useit,.crumb{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;padding:10px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--mute);flex:1}
+.crumb a{color:var(--mute);text-decoration:none}
+.nav{display:flex;gap:8px;font-size:14px}
+.nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:40px}
+.wrap{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+.toc{font-size:14px;position:sticky;top:76px;align-self:start}
+.toc b{display:block;color:var(--blue);margin-bottom:8px}
+.toc a{display:block;padding:6px 0 6px 10px;border-left:3px solid transparent;text-decoration:none;color:var(--ink)}
+.toc a.on{border-color:var(--blue);color:var(--blue);font-weight:600}
+main{max-width:760px}
+.chap{font:600 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--blue);letter-spacing:.02em}
+h1{color:var(--blue);font-size:clamp(30px,4vw,44px);line-height:1.08;margin:6px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--blue);text-wrap:balance}
+h1 .n{margin-right:.5em}
+h3{color:var(--blue);font-size:21px;margin:34px 0 8px}
+.useit{color:var(--teal);font-size:15px;margin:0 0 18px}
+.dm{overflow-x:auto;overflow-y:hidden;margin:10px 0}
+.say{color:var(--teal);font-style:italic}
+.jargon{border-bottom:1px dotted currentColor;cursor:help}
+.box{border-radius:4px;margin:22px 0;position:relative}
+.box h4{margin:0;font-size:15px;color:#fff;display:inline-block;padding:4px 10px;border-radius:2px}
+.box h4 span{font-weight:400}
+.box .bb{padding:6px 16px 10px}
+.box.def{background:var(--blueLt);border-left:4px solid var(--blue)}.box.def h4{background:var(--blue);margin:-10px 0 0 14px}
+.box.key{border:1.5px solid var(--gold)}.box.key h4{background:var(--gold);display:block;border-radius:2px 2px 0 0}
+.box.ex h4{background:var(--teal)}.box.ex .bb{padding:6px 2px 4px}
+.box.try{background:var(--orangeLt);border-left:4px solid var(--orange)}.box.try h4,.box.sol h4{background:var(--orange)}
+.box.sol{border:1.2px solid var(--orange)}
+.box.warn{background:var(--redLt);border-left:4px solid var(--red)}.box.warn h4{background:var(--red)}
+.box.aside{background:var(--grayLt);border-left:4px solid var(--gray);font-size:15.5px}.box.aside h4{background:var(--gray)}
+:root[data-theme=dark] .box h4,.box h4{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .box h4{color:#111}}
+:root[data-theme=dark] .box h4{color:#111}
+.solink{text-align:right;font-size:14px;margin:0;padding:0 16px 10px}
+.solink a{color:var(--orange);font-weight:600}
+.box.ex .solink{padding-right:2px}
+table.rules{border-collapse:collapse;margin:8px 0}
+table.rules td{padding:8px 28px 8px 0;vertical-align:middle}
+.scroll{overflow-x:auto}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.center{text-align:center}.center p{font-size:15px;color:var(--mute)}
+.fig{position:relative;width:min(100%,calc(var(--w)*1px));aspect-ratio:var(--w)/var(--h);margin:14px auto 4px;font-size:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.lecture{margin:6px 0 26px}
+.lecture figcaption{font-size:13px;color:var(--mute);margin-bottom:6px}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--blueLt);min-height:64px}
+.vcard b{display:block;font:600 16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--blue)}
+.vcard small{font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mute)}
+.play{flex:none;width:44px;height:44px;border-radius:50%;background:#c4302b;position:relative}
+.play::after{content:"";position:absolute;left:17px;top:13px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.play.sm{width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:8px}
+.play.sm::after{left:8px;top:6px;border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+details.vid{margin:10px 0 14px;font-size:15px}
+details.vid summary{cursor:pointer;color:var(--blue);font-weight:600;padding:8px 0;min-height:40px;list-style:none}
+details.vid summary::-webkit-details-marker{display:none}
+details.vid summary small{color:var(--mute);font-weight:400;margin-left:4px}
+details.vid[open] summary{margin-bottom:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;flex-wrap:wrap}
+.pager a{text-decoration:none}
+.missing{color:#c00;font-weight:700}
+.secs{list-style:none;padding:0}.secs li{padding:10px 0;border-bottom:1px solid var(--line);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.secs a{text-decoration:none;font-weight:600}.secs .n{display:inline-block;width:3em;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}}
+@media(max-width:600px){body{font-size:16px}.box .bb{padding:6px 12px 10px}table.rules td{padding-right:16px}}
+</style>
+<script>
+window.MathJax={tex:{packages:{'[+]':['color']},macros:{
+ Lim:['\\mathop{\\textcolor[HTML]{1F4E79}{\\mathbf{lim}}}\\limits_{\\textcolor[HTML]{1F4E79}{#1}}',1],
+ plug:['\\textcolor[HTML]{C8611B}{\\boldsymbol{#1}}',1]}},
+ loader:{load:['[tex]/color']},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head><body>
+<header class="top"><div class="in"><div class="crumb"><a href="index.html">Calculus &middot; Chapter 6: The Integral</a></div>
+<div class="nav"><a href="6-4.html" aria-label="Previous">&larr;</a><a href="solutions.html" aria-label="Next">&rarr;</a></div></div></header>
+<div class="wrap"><nav class="toc" aria-label="Sections"><b>Chapter 6</b><a href="index.html" data-p="index">Chapter introduction</a><a href="6-1.html" data-p="6-1">6.1&nbsp; Antiderivatives and Indefinite Integrals</a><a href="6-2.html" data-p="6-2">6.2&nbsp; Area and Riemann Sums</a><a href="6-3.html" data-p="6-3">6.3&nbsp; The Definite Integral</a><a href="6-4.html" data-p="6-4">6.4&nbsp; The Fundamental Theorem of Calculus</a><a href="6-5.html" data-p="6-5">6.5&nbsp; Integration by Substitution</a><a href="solutions.html" data-p="solutions">Solutions to You Try It Problems</a></nav>
+<main><div class="chap">CHAPTER 6 &middot; The Integral</div><h1><span class="n">6.5</span>Integration by Substitution</h1>
+<p class="useit"><b>Where you'll use this:</b> almost every integral in Chapters 7 and 8; it is the Chain Rule run backward.</p><figure class="lecture"><figcaption>Lecture video</figcaption><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/-IGxCEg4vU0" title="Introduction to the Substitution Rule" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></figure>
+<section class="box key"><h4>$u$-substitution</h4><div class="bb"><p>If $u = g(x)$, then $du = g&#x27;(x)\,dx$ and</p>
+<div class="dm">\[
+\int f\big(g(x)\big)\,g&#x27;(x)\,dx = \int f(u)\,du.
+\]</div>
+<p><strong>Recipe:</strong></p>
+<ol><li><p>Choose $u$: usually the &ldquo;inside&rdquo; of a power, root, exponential or trig function, or a denominator.</p></li><li><p>Find $du = u&#x27;(x)\,dx$, and solve for whatever piece of the integrand you need.</p></li><li><p>Rewrite the <em>entire</em> integral in terms of $u$. No $x$ may be left.</p></li><li><p>Integrate, then substitute $x$ back in.</p></li></ol></div></section>
+<section class="box ex" id="ex-12"><h4>Example 6.12 <span>Adjusting a constant</span></h4><div class="bb"><p>Find $\displaystyle\int x\,(x^2+1)^5\,dx$.</p>
+<p>Let $u = x^2 + 1$. Then $du = 2x\,dx$, so $x\,dx = \frac12\,du$.</p>
+<div class="dm">\[
+\int x\,(x^2+1)^5\,dx = \int u^5\cdot\tfrac12\,du = \frac12\cdot\frac{u^6}{6} + C = \frac{(x^2+1)^6}{12} + C.
+\]</div>
+<p><span class="say">The integrand had $x\,dx$, not $2x\,dx$. A missing constant is fine; you can solve for it. A missing <em>variable</em> is not.</span></p></div></section>
+<section class="box ex" id="ex-13"><h4>Example 6.13 <span>A logarithm answer</span></h4><div class="bb"><p>Find $\displaystyle\int \frac{x}{x^2+4}\,dx$.</p>
+<p>Let $u = x^2 + 4$, so $du = 2x\,dx$ and $x\,dx = \frac12\,du$.</p>
+<div class="dm">\[
+\int \frac{x}{x^2+4}\,dx = \frac12\int \frac{1}{u}\,du = \frac12\ln|u| + C = \frac12\ln(x^2+4) + C.
+\]</div>
+<p><span class="say">Absolute value bars can go, because $x^2 + 4$ is always positive.</span></p></div></section>
+<section class="box ex" id="ex-14"><h4>Example 6.14 <span>When an extra $x$ is left over</span></h4><div class="bb"><p>Find $\displaystyle\int x\sqrt{x-1}\,dx$.</p>
+<p>Let $u = x - 1$, so $du = dx$. The extra $x$ must also be written in $u$:  $x = u + 1$.</p>
+<div class="dm">\begin{align*}
+\int x\sqrt{x-1}\,dx &amp;= \int (u+1)\,u^{1/2}\,du = \int \left(u^{3/2} + u^{1/2}\right)du\\
+&amp;= \frac25 u^{5/2} + \frac23 u^{3/2} + C = \frac25 (x-1)^{5/2} + \frac23 (x-1)^{3/2} + C.
+\end{align*}</div></div></section>
+<h3 id="substitution-in-definite-integrals">Substitution in definite integrals</h3><details class="vid"><summary><span class="play sm" aria-hidden="true"></span>Watch: Substitution with Definite Integrals <small>8:30</small></summary><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/EbmfSPcNKRs" title="Substitution with Definite Integrals" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></details>
+<section class="box key"><h4>Change the limits</h4><div class="bb"><div class="dm">\[
+\int_a^b f\big(g(x)\big)\,g&#x27;(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.
+\]</div>
+<p>When you switch to $u$, switch the limits to $u$-values too. Then you never go back to $x$.</p></div></section>
+<section class="box ex" id="ex-15"><h4>Example 6.15 <span>Definite integral with new limits</span></h4><div class="bb"><p>Evaluate $\displaystyle\int_0^1 x^2\,(x^3+1)^4\,dx$.</p>
+<p>Let $u = x^3 + 1$, so $du = 3x^2\,dx$ and $x^2\,dx = \frac13\,du$.  New limits: $x = 0 \Rightarrow u = 1$;  $x = 1 \Rightarrow u = 2$.</p>
+<div class="dm">\[
+\int_0^1 x^2\,(x^3+1)^4\,dx = \frac13\int_1^2 u^4\,du = \frac13\left[\frac{u^5}{5}\right]_1^2 = \frac{1}{15}\,(32 - 1) = \frac{31}{15}.
+\]</div></div></section>
+<section class="box warn"><h4>Watch Out</h4><div class="bb"><p>Do not mix variables. After substituting, the integral must contain only $u$ and $du$, and in a definite integral the limits must be $u$-values. Writing $\int_0^1 u^4\,du$ here (old limits, new variable) gives the wrong answer, $\frac15$.</p></div></section>
+<section class="box aside"><h4>Aside (optional) &bull; Odd and even functions</h4><div class="bb"><p>On a symmetric interval $[-a,a]$:
+if $f$ is <strong>even</strong> ($f(-x) = f(x)$), then $\displaystyle\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx$;
+if $f$ is <strong>odd</strong> ($f(-x) = -f(x)$), then $\displaystyle\int_{-a}^{a} f(x)\,dx = 0$.
+For example, $\displaystyle\int_{-2}^{2} x^3\cos x\,dx = 0$ with no work at all, because $x^3\cos x$ is odd. The proof is the substitution $u = -x$.</p><details class="vid"><summary><span class="play sm" aria-hidden="true"></span>Watch: More Substitution Tricks (from 12:29, Even/Odd Properties) <small>14:41</small></summary><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/7nVCiTGg4LY?start=749" title="More Substitution Tricks (from 12:29, Even/Odd Properties)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></details></div></section>
+<section class="box try" id="try-sub1"><h4>You Try It 6.12</h4><div class="bb"><p>Find $\displaystyle\int x^2\sqrt{x^3+5}\,dx$.</p></div><p class="solink"><a href="solutions.html#sol-sub1">Full solution &rarr;</a></p></section>
+<section class="box try" id="try-sub2"><h4>You Try It 6.13</h4><div class="bb"><p>Find $\displaystyle\int \frac{e^{1/x}}{x^2}\,dx$.</p></div><p class="solink"><a href="solutions.html#sol-sub2">Full solution &rarr;</a></p></section>
+<section class="box try" id="try-sub3"><h4>You Try It 6.14</h4><div class="bb"><p>Evaluate $\displaystyle\int_1^{e} \frac{(\ln x)^2}{x}\,dx$.</p></div><p class="solink"><a href="solutions.html#sol-sub3">Full solution &rarr;</a></p></section>
+<nav class="pager"><a href="6-4.html">&larr; 6.4 The Fundamental Theorem of Calculus</a><a href="solutions.html">Solutions to You Try It Problems &rarr;</a></nav>
+<p class="note">Generated from ch06-integral.tex by build_web.py (site build). The PDF is the main text.</p>
+</main></div>
+<script>{const p="6-5";for(const a of document.querySelectorAll('.toc a'))if(a.dataset.p===p)a.classList.add('on');}</script>
+</body></html>

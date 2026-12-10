@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.4 The Fundamental Theorem of Calculus</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Web edition of a calculus textbook chapter on the integral, one page per section, with typeset math, lecture videos, worked examples and You Try It problems linked to full solutions. Looks like a printed study guide with colored definition, example and warning boxes.">
+<style>
+/* VOICE  calm, student-facing textbook; the PDF's look carried to the screen
+   IDEA   a printed study guide page: colored boxes, wide margins, a running head
+   PICTURE the lecture video at the top of each section; figures from the source
+   COLOUR calcbook.sty palette: blue headings, teal examples, orange You Try It, red Watch Out
+   TYPE   Palatino-style text, Helvetica-style headings, as in the PDF */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1d2327,#e6e9ec);--mute:light-dark(#5F6B73,#9aa6ae);
+ --blue:light-dark(#1F4E79,#8fb8e0);--blueLt:light-dark(#E8F0F8,#1b2a38);
+ --teal:light-dark(#1B7F79,#5cc2bb);--tealLt:light-dark(#E6F4F2,#16302e);
+ --orange:light-dark(#C8611B,#f0a060);--orangeLt:light-dark(#FDF1E7,#33251a);
+ --red:light-dark(#B03A2E,#ef8a80);--redLt:light-dark(#FBECEA,#351d1b);
+ --gray:light-dark(#5F6B73,#a3adb4);--grayLt:light-dark(#F1F3F4,#1f2428);
+ --gold:light-dark(#B8860B,#e0b84a);--axis:light-dark(#333,#bbb);--line:light-dark(#d9dee2,#2c333a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Palatino Linotype","Book Antiqua",Palatino,"TeX Gyre Pagella",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,.nav,.toc,figcaption,summary,.solink,.useit,.crumb{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;padding:10px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--mute);flex:1}
+.crumb a{color:var(--mute);text-decoration:none}
+.nav{display:flex;gap:8px;font-size:14px}
+.nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:40px}
+.wrap{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+.toc{font-size:14px;position:sticky;top:76px;align-self:start}
+.toc b{display:block;color:var(--blue);margin-bottom:8px}
+.toc a{display:block;padding:6px 0 6px 10px;border-left:3px solid transparent;text-decoration:none;color:var(--ink)}
+.toc a.on{border-color:var(--blue);color:var(--blue);font-weight:600}
+main{max-width:760px}
+.chap{font:600 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--blue);letter-spacing:.02em}
+h1{color:var(--blue);font-size:clamp(30px,4vw,44px);line-height:1.08;margin:6px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--blue);text-wrap:balance}
+h1 .n{margin-right:.5em}
+h3{color:var(--blue);font-size:21px;margin:34px 0 8px}
+.useit{color:var(--teal);font-size:15px;margin:0 0 18px}
+.dm{overflow-x:auto;overflow-y:hidden;margin:10px 0}
+.say{color:var(--teal);font-style:italic}
+.jargon{border-bottom:1px dotted currentColor;cursor:help}
+.box{border-radius:4px;margin:22px 0;position:relative}
+.box h4{margin:0;font-size:15px;color:#fff;display:inline-block;padding:4px 10px;border-radius:2px}
+.box h4 span{font-weight:400}
+.box .bb{padding:6px 16px 10px}
+.box.def{background:var(--blueLt);border-left:4px solid var(--blue)}.box.def h4{background:var(--blue);margin:-10px 0 0 14px}
+.box.key{border:1.5px solid var(--gold)}.box.key h4{background:var(--gold);display:block;border-radius:2px 2px 0 0}
+.box.ex h4{background:var(--teal)}.box.ex .bb{padding:6px 2px 4px}
+.box.try{background:var(--orangeLt);border-left:4px solid var(--orange)}.box.try h4,.box.sol h4{background:var(--orange)}
+.box.sol{border:1.2px solid var(--orange)}
+.box.warn{background:var(--redLt);border-left:4px solid var(--red)}.box.warn h4{background:var(--red)}
+.box.aside{background:var(--grayLt);border-left:4px solid var(--gray);font-size:15.5px}.box.aside h4{background:var(--gray)}
+:root[data-theme=dark] .box h4,.box h4{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .box h4{color:#111}}
+:root[data-theme=dark] .box h4{color:#111}
+.solink{text-align:right;font-size:14px;margin:0;padding:0 16px 10px}
+.solink a{color:var(--orange);font-weight:600}
+.box.ex .solink{padding-right:2px}
+table.rules{border-collapse:collapse;margin:8px 0}
+table.rules td{padding:8px 28px 8px 0;vertical-align:middle}
+.scroll{overflow-x:auto}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.center{text-align:center}.center p{font-size:15px;color:var(--mute)}
+.fig{position:relative;width:min(100%,calc(var(--w)*1px));aspect-ratio:var(--w)/var(--h);margin:14px auto 4px;font-size:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.lecture{margin:6px 0 26px}
+.lecture figcaption{font-size:13px;color:var(--mute);margin-bottom:6px}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--blueLt);min-height:64px}
+.vcard b{display:block;font:600 16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--blue)}
+.vcard small{font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mute)}
+.play{flex:none;width:44px;height:44px;border-radius:50%;background:#c4302b;position:relative}
+.play::after{content:"";position:absolute;left:17px;top:13px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.play.sm{width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:8px}
+.play.sm::after{left:8px;top:6px;border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+details.vid{margin:10px 0 14px;font-size:15px}
+details.vid summary{cursor:pointer;color:var(--blue);font-weight:600;padding:8px 0;min-height:40px;list-style:none}
+details.vid summary::-webkit-details-marker{display:none}
+details.vid summary small{color:var(--mute);font-weight:400;margin-left:4px}
+details.vid[open] summary{margin-bottom:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;flex-wrap:wrap}
+.pager a{text-decoration:none}
+.missing{color:#c00;font-weight:700}
+.secs{list-style:none;padding:0}.secs li{padding:10px 0;border-bottom:1px solid var(--line);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.secs a{text-decoration:none;font-weight:600}.secs .n{display:inline-block;width:3em;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}}
+@media(max-width:600px){body{font-size:16px}.box .bb{padding:6px 12px 10px}table.rules td{padding-right:16px}}
+</style>
+<script>
+window.MathJax={tex:{packages:{'[+]':['color']},macros:{
+ Lim:['\\mathop{\\textcolor[HTML]{1F4E79}{\\mathbf{lim}}}\\limits_{\\textcolor[HTML]{1F4E79}{#1}}',1],
+ plug:['\\textcolor[HTML]{C8611B}{\\boldsymbol{#1}}',1]}},
+ loader:{load:['[tex]/color']},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head><body>
+<header class="top"><div class="in"><div class="crumb"><a href="index.html">Calculus &middot; Chapter 6: The Integral</a></div>
+<div class="nav"><a href="6-3.html" aria-label="Previous">&larr;</a><a href="6-5.html" aria-label="Next">&rarr;</a></div></div></header>
+<div class="wrap"><nav class="toc" aria-label="Sections"><b>Chapter 6</b><a href="index.html" data-p="index">Chapter introduction</a><a href="6-1.html" data-p="6-1">6.1&nbsp; Antiderivatives and Indefinite Integrals</a><a href="6-2.html" data-p="6-2">6.2&nbsp; Area and Riemann Sums</a><a href="6-3.html" data-p="6-3">6.3&nbsp; The Definite Integral</a><a href="6-4.html" data-p="6-4">6.4&nbsp; The Fundamental Theorem of Calculus</a><a href="6-5.html" data-p="6-5">6.5&nbsp; Integration by Substitution</a><a href="solutions.html" data-p="solutions">Solutions to You Try It Problems</a></nav>
+<main><div class="chap">CHAPTER 6 &middot; The Integral</div><h1><span class="n">6.4</span>The Fundamental Theorem of Calculus</h1>
+<p class="useit"><b>Where you'll use this:</b> evaluating every definite integral from here on, and connecting rates of change to total change.</p><figure class="lecture"><figcaption>Lecture video</figcaption><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/irjgfeZcK2I" title="Fundamental Theorem of Calculus" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></figure>
+<p>The Fundamental Theorem links the two halves of calculus: differentiation and integration undo each other.</p>
+<section class="box key"><h4>Fundamental Theorem of Calculus, Part 1</h4><div class="bb"><p>If $f$ is continuous on $[a,b]$, then $g(x) = \displaystyle\int_a^x f(t)\,dt$ is differentiable and</p>
+<div class="dm">\[
+\frac{d}{dx}\int_a^x f(t)\,dt = f(x).
+\]</div>
+<p>With the Chain Rule, if the upper limit is a function $u(x)$:</p>
+<div class="dm">\[
+\frac{d}{dx}\int_a^{u(x)} f(t)\,dt = f\big(u(x)\big)\,u&#x27;(x).
+\]</div></div></section>
+<section class="box ex" id="ex-9"><h4>Example 6.9 <span>Derivative of an integral</span></h4><div class="bb"><div class="dm">\[
+\frac{d}{dx}\int_1^x \sqrt{t^3 + 1}\,dt = \sqrt{x^3+1}, \qquad
+\frac{d}{dx}\int_1^{x^2} \cos(t^3)\,dt = \cos\!\big((x^2)^3\big)\cdot 2x = 2x\cos(x^6).
+\]</div>
+<p><span class="say">Plug the upper limit into the integrand, then multiply by the derivative of the upper limit. The lower limit is a constant, so it does not matter.</span></p><details class="vid"><summary><span class="play sm" aria-hidden="true"></span>Watch: Applying the Fundamental Theorem: Variable Bounds <small>13:46</small></summary><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/j8M0Z7LtqFc" title="Applying the Fundamental Theorem: Variable Bounds" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></details></div></section>
+<section class="box key"><h4>Fundamental Theorem of Calculus, Part 2 (Evaluation)</h4><div class="bb"><p>If $f$ is continuous on $[a,b]$ and $F$ is any antiderivative of $f$, then</p>
+<div class="dm">\[
+\int_a^b f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_a^b.
+\]</div></div></section>
+<p><span class="say">Any antiderivative works. The $+C$ cancels in $F(b) - F(a)$, so leave it off.</span></p>
+<section class="box ex" id="ex-10"><h4>Example 6.10 <span>Evaluate with the FTC</span></h4><div class="bb"><div class="dm">\[
+\int_1^2 \left(3x^2 - \frac{4}{x^2}\right)dx = \left[x^3 + \frac4x\right]_1^2 = \left(8 + 2\right) - \left(1 + 4\right) = 5.
+\]</div>
+<div class="dm">\[
+\int_0^{\pi} \sin x\,dx = \Big[-\cos x\Big]_0^{\pi} = \big(-\cos\pi\big) - \big(-\cos 0\big) = 1 - (-1) = 2.
+\]</div>
+<p><span class="say">Put each of $F(b)$ and $F(a)$ in its own parentheses. Most errors here are sign errors in the subtraction.</span></p><details class="vid"><summary><span class="play sm" aria-hidden="true"></span>Watch: Applying the Fundamental Theorem <small>14:40</small></summary><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/vO4Yr4Kt-vc" title="Applying the Fundamental Theorem" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></details></div></section>
+<section class="box ex" id="ex-11"><h4>Example 6.11 <span>Net area versus total area</span></h4><div class="bb"><p>For $f(x) = x^2 - 1$ on $[0,2]$, find the net signed area and the total area between the graph and the $x$-axis.</p>
+<p><strong>Net:</strong>  $\displaystyle\int_0^2 (x^2 - 1)\,dx = \left[\frac{x^3}{3} - x\right]_0^2 = \left(\frac83 - 2\right) - 0 = \frac23.$</p>
+<p><strong>Total:</strong> $f(x) = 0$ at $x = 1$; $f &lt; 0$ on $(0,1)$ and $f &gt; 0$ on $(1,2)$. Split there:</p>
+<div class="dm">\[
+\int_0^1 (x^2-1)\,dx = \left(\frac13 - 1\right) - 0 = -\frac23, \qquad
+\int_1^2 (x^2-1)\,dx = \left(\frac83 - 2\right) - \left(\frac13 - 1\right) = \frac43.
+\]</div>
+<div class="dm">\[
+\text{Total area} = \left|-\frac23\right| + \frac43 = 2.
+\]</div></div></section>
+<section class="box key"><h4>Net Change Theorem</h4><div class="bb"><p>The integral of a rate of change is the net change:</p>
+<div class="dm">\[
+\int_a^b F&#x27;(x)\,dx = F(b) - F(a).
+\]</div>
+<p>For an object with velocity $v(t)$:  $\displaystyle\int_a^b v(t)\,dt$ is the <strong class="jargon" title="final position minus starting position.">displacement</strong> (net change in position), and $\displaystyle\int_a^b |v(t)|\,dt$ is the total distance traveled.</p><details class="vid"><summary><span class="play sm" aria-hidden="true"></span>Watch: Applying Integration (from 4:09, Net Change Theorem in Context) <small>15:02</small></summary><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/u3DYIIk2VZ4?start=249" title="Applying Integration (from 4:09, Net Change Theorem in Context)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></details></div></section>
+<section class="box warn"><h4>Watch Out</h4><div class="bb"><p>The FTC requires $f$ to be continuous on all of $[a,b]$. For example,</p>
+<div class="dm">\[
+\int_{-1}^{1} \frac{1}{x^2}\,dx \neq \left[-\frac1x\right]_{-1}^{1} = -2.
+\]</div>
+<p>The answer $-2$ is impossible, since $\frac{1}{x^2} &gt; 0$. The integrand is undefined at $x = 0$, so the FTC does not apply. (Integrals like this are <em>improper</em>; see Chapter&nbsp;8.)</p></div></section>
+<section class="box try" id="try-ftc1"><h4>You Try It 6.9</h4><div class="bb"><p>Evaluate $\displaystyle\int_1^4 \left(2x - 3\sqrt x\right)dx$.</p></div><p class="solink"><a href="solutions.html#sol-ftc1">Full solution &rarr;</a></p></section>
+<section class="box try" id="try-ftc2"><h4>You Try It 6.10</h4><div class="bb"><p>Evaluate $\displaystyle\int_0^{\pi/3} \left(4\sin x - \sec^2 x\right)dx$.</p></div><p class="solink"><a href="solutions.html#sol-ftc2">Full solution &rarr;</a></p></section>
+<section class="box try" id="try-ftc3"><h4>You Try It 6.11</h4><div class="bb"><p>Find $\displaystyle\frac{d}{dx}\int_{\sin x}^{5} \sqrt{1 + t^2}\,dt$.</p></div><p class="solink"><a href="solutions.html#sol-ftc3">Full solution &rarr;</a></p></section>
+<nav class="pager"><a href="6-3.html">&larr; 6.3 The Definite Integral</a><a href="6-5.html">6.5 Integration by Substitution &rarr;</a></nav>
+<p class="note">Generated from ch06-integral.tex by build_web.py (site build). The PDF is the main text.</p>
+</main></div>
+<script>{const p="6-4";for(const a of document.querySelectorAll('.toc a'))if(a.dataset.p===p)a.classList.add('on');}</script>
+</body></html>
